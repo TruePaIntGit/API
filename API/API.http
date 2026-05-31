@@ -1,0 +1,33 @@
+﻿@API_HostAddress = https://localhost:7263
+//@API_HostAddress = https://localhost:7233
+
+POST {{API_HostAddress}}/todoitems
+Content-Type: application/json
+{
+  "name":"walk",
+  "DONE":false
+}
+###
+
+@id=1
+PATCH {{API_HostAddress}}/todoitems/{1}
+Content-Type: application/json
+{
+  "name": "check path"
+}
+###
+
+GET {{API_HostAddress}}/todoitems/{{id}}
+
+###
+
+PUT {{API_HostAddress}}/todoitems/{{id}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "feed fish",
+  "isComplete": false
+}
+
+###
